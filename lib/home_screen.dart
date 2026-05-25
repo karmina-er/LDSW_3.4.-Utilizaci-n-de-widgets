@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _navigateToCatalog() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const CatalogScreen()),
+      MaterialPageRoute(builder: (context) => CatalogScreen()),
     );
   }
 
