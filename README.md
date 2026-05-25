@@ -1,17 +1,15 @@
-# primer_proyecto
+#  App-Cinemak
 
-A new Flutter project.
+Aplicación móvil desarrollada con **Flutter** para la gestión y visualización de un catálogo de películas, integrada con **Firebase** para la autenticación de usuarios y almacenamiento de datos.
 
-## Getting Started
+##  Características principales
+* **Autenticación:** Registro e inicio de sesión de usuarios.
+* **Catálogo de Películas:** Visualización de títulos con imágenes de referencia.
+* **Detalle:** Descripción detallada (título, año, director, género y sinopsis).
+* **Administración:** Panel exclusivo para altas y bajas de películas en el catálogo.
+* **Persistencia:** Todos los cambios se guardan en tiempo real en la base de datos.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Tecnologías utilizadas
+* **Framework:** Flutter
+* **Backend/Base de Datos:** Firebase
+* **Lenguaje:** Dart

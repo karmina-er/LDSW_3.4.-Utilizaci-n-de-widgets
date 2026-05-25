@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'movie_model.dart';
 
 class DetailScreen extends StatefulWidget {
+=======
+import 'movie_model.dart';
+
+class DetailScreen extends StatelessWidget {
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
   final Movie movie;
   const DetailScreen({super.key, required this.movie});
 
   @override
+<<<<<<< HEAD
   State<DetailScreen> createState() => _DetailScreenState();
 }
 
@@ -70,20 +77,39 @@ class _DetailScreenState extends State<DetailScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
+=======
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF121212),
+      // AppBar transparente para que la imagen ocupe todo el espacio superior
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+<<<<<<< HEAD
         iconTheme: const IconThemeData(color: Colors.white),
+=======
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
+<<<<<<< HEAD
             Stack(
               children: [
                 widget.movie.imageUrl.isNotEmpty
                     ? Image.network(widget.movie.imageUrl, width: double.infinity, height: 500, fit: BoxFit.cover)
                     : Container(height: 500, color: Colors.grey[900], child: const Icon(Icons.movie, size: 100, color: Colors.white)),
+=======
+            // Stack para poner el degradado sobre la imagen
+            Stack(
+              children: [
+                movie.imageUrl.isNotEmpty
+                    ? Image.network(movie.imageUrl, width: double.infinity, height: 500, fit: BoxFit.cover)
+                    : Container(height: 500, color: Colors.grey[900], child: const Icon(Icons.movie, size: 100, color: Colors.white)),
+                // Degradado para que la info de abajo se vea profesional
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
                 Positioned(
                   bottom: 0, left: 0, right: 0, height: 150,
                   child: Container(
@@ -103,6 +129,7 @@ class _DetailScreenState extends State<DetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+<<<<<<< HEAD
                   Text(widget.movie.title, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.white)),
                   const SizedBox(height: 10),
                   Row(
@@ -111,14 +138,29 @@ class _DetailScreenState extends State<DetailScreen> {
                       const SizedBox(width: 10),
                       // Aquí se despliega la variable con el género ya ajustado
                       _infoChip(textoGenero),
+=======
+                  Text(movie.title, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.white)),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      _infoChip(movie.year),
+                      const SizedBox(width: 10),
+                      _infoChip(movie.genre),
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
                     ],
                   ),
                   const SizedBox(height: 20),
                   const Text('Sinopsis', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.redAccent)),
                   const SizedBox(height: 10),
+<<<<<<< HEAD
                   Text(widget.movie.synopsis, style: const TextStyle(fontSize: 16, color: Colors.white70, height: 1.6, letterSpacing: 0.5)),
                   const SizedBox(height: 20),
                   Text('Director: $_director', style: const TextStyle(fontSize: 14, color: Colors.white54, fontStyle: FontStyle.italic)),
+=======
+                  Text(movie.synopsis, style: const TextStyle(fontSize: 16, color: Colors.white70, height: 1.6, letterSpacing: 0.5)),
+                  const SizedBox(height: 20),
+                  Text('Director: ${movie.director}', style: const TextStyle(fontSize: 14, color: Colors.white54, fontStyle: FontStyle.italic)),
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
                 ],
               ),
             )
@@ -128,6 +170,10 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
+<<<<<<< HEAD
+=======
+  // Widget auxiliar para etiquetas de estilo "etiqueta"
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
   Widget _infoChip(String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

@@ -2,11 +2,19 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:cloud_firestore/cloud_firestore.dart';
+<<<<<<< HEAD
 import 'package:firebase_auth/firebase_auth.dart';
 import 'movie_model.dart';
 import 'detail_screen.dart';
 import 'admin_screen.dart';
 import 'home_screen.dart';
+=======
+import 'package:firebase_auth/firebase_auth.dart'; // ¡No olvides este import!
+import 'movie_model.dart';
+import 'detail_screen.dart';
+import 'admin_screen.dart';
+import 'home_screen.dart'; // Importa tu pantalla de inicio para el cierre de sesión
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
@@ -19,6 +27,7 @@ class _CatalogState extends State<CatalogScreen> {
   List apiMovies = [];
   final String apiKey = 'c4dc969c988d55f28141c6048f74010a';
 
+<<<<<<< HEAD
   // MAPA LOCAL PARA PASAR LOS GÉNEROS DE ID A TEXTO EN ESPAÑOL
   final Map<int, String> _genreMap = {
     28: 'Acción', 12: 'Aventura', 16: 'Animación', 35: 'Comedia',
@@ -28,6 +37,8 @@ class _CatalogState extends State<CatalogScreen> {
     10770: 'Película de TV', 53: 'Suspense', 10752: 'Bélica', 37: 'Western'
   };
 
+=======
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
   @override
   void initState() {
     super.initState();
@@ -57,6 +68,7 @@ class _CatalogState extends State<CatalogScreen> {
     }
   }
 
+<<<<<<< HEAD
   // FUNCIÓN AUXILIAR PARA TRANSFORMAR LOS GENRE_IDS DE TMDB
   String _obtenerGeneroTxt(List<dynamic>? ids) {
     if (ids == null || ids.isEmpty) return 'General';
@@ -69,6 +81,8 @@ class _CatalogState extends State<CatalogScreen> {
     return encontrados.isNotEmpty ? encontrados.take(2).join(' / ') : 'General';
   }
 
+=======
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -102,6 +116,10 @@ class _CatalogState extends State<CatalogScreen> {
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Text('Tendencias', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
             ),
+<<<<<<< HEAD
+=======
+            // ... (Tu ListView.builder de la API sigue igual)
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
             SizedBox(
               height: 250,
               child: apiMovies.isEmpty
@@ -112,11 +130,15 @@ class _CatalogState extends State<CatalogScreen> {
                 itemBuilder: (context, index) {
                   final item = apiMovies[index];
                   String poster = item['poster_path'] != null ? 'https://image.tmdb.org/t/p/w500${item['poster_path']}' : '';
+<<<<<<< HEAD
 
+=======
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
                   Movie movie = Movie(
                     id: item['id'].toString(),
                     title: item['title'] ?? '',
                     year: item['release_date']?.toString().split('-')[0] ?? 'N/A',
+<<<<<<< HEAD
                     director: 'Ver en Detalles',
                     genre: _obtenerGeneroTxt(item['genre_ids']),
                     synopsis: item['overview'] ?? '',
@@ -133,6 +155,16 @@ class _CatalogState extends State<CatalogScreen> {
                         child: Image.network(poster, fit: BoxFit.cover),
                       ),
                     ),
+=======
+                    director: 'Desconocido',
+                    genre: 'General',
+                    synopsis: item['overview'] ?? '',
+                    imageUrl: poster,
+                  );
+                  return GestureDetector(
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => DetailScreen(movie: movie))),
+                    child: Container(width: 150, margin: const EdgeInsets.symmetric(horizontal: 8), child: Image.network(poster, fit: BoxFit.cover)),
+>>>>>>> 42348e1926fd42eb1c854f1a6c300768b09146ae
                   );
                 },
               ),
