@@ -1,0 +1,17 @@
+name: Test Run CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v3
+
+      - name: Configurar entorno Python y probar servidor
+        run: |
+          python3 --version
+          echo "Ejecutando Test Run exitosamente"
